@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adega Películas · Painel</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+body{display:flex;min-height:100vh;background:var(--fundo)}
+nav{background:#1f2933;color:#fff;width:240px;padding:20px 16px;flex-shrink:0}
+nav b{display:block;margin-bottom:16px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;padding:14px;border-radius:10px;cursor:pointer}
+nav button[aria-current=true]{background:var(--azul)}
+.conteudo{flex:1;padding:28px;overflow-x:auto}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topo .btn{width:auto;margin:0;padding:12px 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
+.kpis div{background:var(--branco);border-radius:14px;padding:18px}
+.kpis strong{display:block;font-size:1.8rem}
+table{width:100%;border-collapse:collapse;background:var(--branco);border-radius:14px;overflow:hidden}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--cinza)}
+select,td input{padding:8px;border-radius:8px;border:1px solid var(--borda);background:var(--branco);color:var(--txt);width:auto;font-size:.95rem}
+.Confirmado,.Concluído{color:var(--azul);font-weight:700}.Pendente{color:#b45309;font-weight:700}.Cancelado{color:#b91c1c;font-weight:700}
+@media(max-width:700px){body{flex-direction:column}nav{width:100%;display:flex;flex-wrap:wrap;gap:4px}nav b{width:100%;margin:0}nav button{width:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <b>Adega Películas · Painel</b>
+  <button data-aba="agenda" aria-current="true">Agenda</button>
+  <button data-aba="historico">Histórico</button>
+  <button data-aba="orcamentos">Orçamentos</button>
+  <button data-aba="catalogo">Catálogo e preços</button>
+  <button data-aba="clientes">Clientes</button>
+</nav>
+<div class="conteudo">
+  <div class="topo"><h2 id="titulo" style="margin:0">Agenda de hoje</h2>
+    <div id="acoesAgenda"><input type="date" id="dia" style="width:auto"> <button class="btn principal" id="bloquear">Bloquear horário</button></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div id="vista"></div>
+</div>
+<script src="demo.js"></script>
+<script>
+const HORARIOS = ['08:00', '09:30', '11:00', '13:30', '15:00', '16:30'];
+const $ = (id) => document.getElementById(id);
+const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+let senha = '';
+let aba = 'agenda';
+async function api(url, metodo = 'GET', corpo) {
+    if (!demo && !senha) {
+        senha = prompt('Senha do painel:') || '';
+    }
+    const r = await requestApi('/api/admin' + url, { method: metodo, headers: { 'Content-Type': 'application/json', ...(!demo ? { Authorization: 'Basic ' + btoa('admin:' + senha) } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined });
+    if (r.status === 401) {
+        senha = '';
+        sessionStorage.removeItem('senha');
+        alert('Senha incorreta.');
+        throw new Error('401');
+    }
+    const d = await r.json();
+    if (!r.ok) {
+        alert(d.erro);
+        throw new Error(d.erro);
+    }
+    return d;
+}
+const tabela = (cab, linhas) => `<table><thead><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${linhas.join('') || `<tr><td colspan="${cab.length}">Nada por aqui ainda.</td></tr>`}</tbody></table>`;
+async function mostrar() {
+    document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.aba === aba));
+    $('acoesAgenda').style.display = aba === 'agenda' ? '' : 'none';
+    $('kpis').style.display = aba === 'agenda' ? '' : 'none';
+    $('titulo').textContent = { agenda: 'Agenda', historico: 'Histórico de serviços', orcamentos: 'Orçamentos', catalogo: 'Catálogo e preços', clientes: 'Clientes' }[aba];
+    if (aba === 'agenda') {
+        const dia = $('dia').value;
+        const [resumo, lista] = await Promise.all([api('/resumo?data=' + dia), api('/agenda?data=' + dia)]);
+        $('kpis').innerHTML = `<div>Agendamentos<strong>${resumo.agendamentosHoje}</strong></div><div>Orçamentos pendentes<strong>${resumo.orcamentosPendentes}</strong></div><div>Faturamento do mês<strong>${brl(resumo.faturamentoMes)}</strong></div>`;
+        $('vista').innerHTML = tabela(['Horário', 'Cliente', 'Veículo', 'Serviço', 'Status'], lista.map((a) => `<tr><td>${a.hora}</td><td>${esc(a.nome)}<br><small>${esc(a.whatsapp)}<br>${esc(a.email || '')}</small></td><td>${esc(a.veiculo)}</td><td>${esc(a.servico)}</td><td><select data-id="${a.id}" data-valor="${a.valor}" class="${a.status}">${['Pendente', 'Confirmado', 'Concluído', 'Cancelado'].map((s) => `<option${s === a.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td></tr>`));
+    }
+    else if (aba === 'historico') {
+        const l = await api('/historico');
+        $('vista').innerHTML = tabela(['Data', 'Horário', 'Cliente', 'Veículo', 'Serviço', 'Status', 'Valor'], l.map(a => `<tr><td>${esc(a.data)}</td><td>${esc(a.hora)}</td><td>${esc(a.nome)}</td><td>${esc(a.veiculo)}</td><td>${esc(a.servico)}</td><td>${esc(a.status)}</td><td>${brl(a.status === 'Concluído' ? a.valor : 0)}</td></tr>`));
+    }
+    else if (aba === 'orcamentos') {
+        const l = await api('/orcamentos');
+        $('vista').innerHTML = tabela(['Data', 'Contato', 'Veículo', 'Película', 'Vidros', 'Faixa', 'Status'], l.map((o) => `<tr><td>${esc(o.criado)}</td><td>${esc(o.nome || '')}<br>${esc(o.whatsapp || '')}<br>${esc(o.email || '')}</td><td>${esc(o.veiculo)}</td><td>${esc(o.pelicula)}</td><td>${esc(o.vidros)}</td><td>${brl(o.minimo)} a ${brl(o.maximo)}</td><td>${esc(o.status)}</td></tr>`));
+    }
+    else if (aba === 'catalogo') {
+        const l = await api('/precos');
+        $('vista').innerHTML = tabela(['Película', 'Vidro', 'Mínimo (R$)', 'Máximo (R$)', ''], l.map((p) => `<tr data-p="${esc(p.pelicula)}" data-v="${p.vidro}"><td>${esc(p.pelicula)}</td><td>${p.vidro}</td><td><input type="number" min="0" value="${p.minimo}" class="min"></td><td><input type="number" min="0" value="${p.maximo}" class="max"></td><td><button class="btn principal salvar" style="padding:8px 16px;margin:0">Salvar</button></td></tr>`));
+    }
+    else {
+        const l = await api('/clientes');
+        $('vista').innerHTML = tabela(['Nome', 'WhatsApp', 'E-mail', 'Visitas', 'Último agendamento'], l.map((c) => `<tr><td>${esc(c.nome)}</td><td>${esc(c.whatsapp)}</td><td>${esc(c.email || '')}</td><td>${c.visitas}</td><td>${esc(c.ultima)}</td></tr>`));
+    }
+}
+document.querySelector('nav').onclick = (e) => { if (e.target.dataset.aba) {
+    aba = e.target.dataset.aba;
+    mostrar();
+} };
+$('dia').onchange = mostrar;
+$('bloquear').onclick = async () => {
+    const hora = prompt('Qual horário bloquear? (' + HORARIOS.join(', ') + ')');
+    if (hora) {
+        await api('/bloqueios', 'POST', { data: $('dia').value, hora: hora.trim() });
+        alert('Horário bloqueado.');
+    }
+};
+$('vista').onchange = async (e) => {
+    if (e.target.tagName !== 'SELECT')
+        return;
+    let valor;
+    if (e.target.value === 'Concluído') {
+        const v = prompt('Valor cobrado (R$):', e.target.dataset.valor);
+        valor = Number(String(v).replace(',', '.'));
+        if (v === null || !v.trim() || !Number.isFinite(valor) || valor < 0) {
+            mostrar();
+            return;
+        }
+    }
+    await api('/agendamentos/' + e.target.dataset.id, 'PATCH', { status: e.target.value, valor });
+    mostrar();
+};
+$('vista').onclick = async (e) => {
+    if (!e.target.classList.contains('salvar'))
+        return;
+    const tr = e.target.closest('tr');
+    await api('/precos', 'PUT', { pelicula: tr.dataset.p, vidro: tr.dataset.v, minimo: Number(tr.querySelector('.min').value), maximo: Number(tr.querySelector('.max').value) });
+    e.target.textContent = 'Salvo';
+    setTimeout(() => (e.target.textContent = 'Salvar'), 1200);
+};
+$('dia').value = hoje();
+mostrar().catch(() => { });
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Películas Automotivas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2933;--teal:#0e7490;--amber:#f59e0b;--bg:#fff;--soft:#f0f3f8;--line:#9aa5b8;--mut:#52606d;--warn:#b45309;--on-amber:#1f2933;--phbg:#cbd5e1;--phbg2:#94a3b8;--dis:#e2e8f0;--bar:#1f2933;--barfg:#fff;--teal-txt:#0e7490;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#e8edf3;--bg:#111820;--soft:#1b2530;--line:#4a5a6e;--mut:#a3b0bf;--warn:#fbbf24;--phbg:#2c3a4a;--phbg2:#3a4b5f;--dis:#263241;--bar:#0b1117;--teal-txt:#38bdf8}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Figtree,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.bar{background:var(--bar);color:var(--barfg);display:flex;align-items:center;justify-content:space-between;padding:18px 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar h1,.bar .logo{font-size:22px;margin:0;font-weight:800;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+.bar nav{display:none;gap:22px}.bar nav a,.menu{color:var(--barfg);text-decoration:none;background:none;border:0;cursor:pointer;font-size:16px}
+.bar nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bar);padding:8px 20px 20px}
+.wrap{max-width:560px;margin:0 auto;padding:24px 20px 90px}
+.btn{display:block;width:100%;border-radius:14px;padding:17px;font-weight:700;font-size:18px;text-align:center;cursor:pointer;border:3px solid transparent;text-decoration:none}
+.amber{background:var(--amber);color:var(--on-amber)}.out{background:transparent;border-color:var(--teal);color:var(--teal-txt)}
+.hero .out{border-color:#fff;color:#fff}.btn+.btn{margin-top:14px}
+.hero{background:var(--teal);color:#fff;padding:36px 20px 40px}.hero>div{max-width:560px;margin:auto}
+.hero h2{font-size:clamp(34px,8vw,48px);line-height:1.08;margin:0 0 16px;font-weight:800}.hero p{font-size:18px;margin:0 0 26px}
+h3{font-size:24px;margin:30px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--soft);border-radius:18px;padding:18px 20px;font-size:18px}.card b{display:block;font-size:20px}
+.ph{border-radius:18px;height:200px;display:grid;place-items:center;color:var(--mut)}
+.foot{position:fixed;bottom:0;left:0;right:0;background:var(--bar);color:#fff;display:flex;justify-content:space-between;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+.foot a{color:var(--amber);font-weight:800;text-decoration:none}
+label.l,.lab{display:block;font-size:20px;font-weight:700;margin:22px 0 10px}
+.in{width:100%;border:2px solid var(--line);border-radius:14px;padding:16px;font-size:20px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:12px 24px;font-size:19px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.chip:disabled{background:var(--dis);color:var(--mut);border-color:var(--dis);cursor:not-allowed;text-decoration:line-through}
+.sq{border-radius:12px;padding:12px 0;min-width:62px;text-align:center}.slot{border-radius:12px;padding:16px 0;flex:1 0 28%}
+.est{background:var(--soft);border-radius:20px;padding:22px 24px;margin:26px 0 18px}.est small{display:block;color:var(--mut);font-size:17px}
+.est strong{font-size:clamp(26px,7vw,36px);display:block;margin:6px 0}.note{color:var(--mut);font-size:16px}
+.ok{background:var(--soft);border-radius:20px;padding:26px;text-align:center}.ok h3{margin-top:0}
+.dash{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--bar);color:#fff;padding:22px 16px}.side h2{font-size:20px;margin:0 0 16px 6px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:14px 14px;border-radius:12px;font-size:17px;cursor:pointer;margin-bottom:6px}
+.side button[aria-current=true]{background:var(--teal);font-weight:700}
+.main{background:var(--soft);padding:32px;overflow:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top h2{margin:0;font-size:30px}
+.top .btn{width:auto;padding:12px 22px;font-size:17px;border-radius:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:22px 0}
+.kpi{background:var(--bg);border-radius:16px;padding:18px 22px}.kpi span{color:var(--mut)}.kpi b{display:block;font-size:34px}
+.tbl{background:var(--bg);border-radius:16px;padding:8px 22px;overflow-x:auto}.tbl table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:15px 8px;border-bottom:1px solid var(--dis)}tr:last-child td{border:0}
+.st{font-weight:800;background:none;border:0;cursor:pointer;padding:0}.st.c{color:var(--teal-txt)}.st.p{color:var(--warn)}
+.bl{background:var(--bg);border-radius:16px;padding:16px 22px;margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.bl select,.pi{border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.pi{width:110px}.empty{padding:22px 8px;color:var(--mut)}
+@media(max-width:760px){.dash{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.side h2{width:100%}.side button{width:auto;padding:10px 14px}.main{padding:20px 16px}}
+@media(min-width:760px){.bar nav{display:flex}.menu{display:none}.grid.g4{grid-template-columns:repeat(4,1fr)}.wide{max-width:960px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="demo.js"></script>
+<script>
+// ===== CONFIGURAÇÃO: edite aqui =====
+const LOJA = "Adega Películas", ENDERECO = "Endereço", HORARIO = "Horário", WA = "5547900000000";
+const SLOTS = ["08:00", "09:30", "11:00", "13:30", "15:00", "16:30"];
+const FILMS = ["Comum", "Fumê", "Cerâmica", "Nano"], GLASS = [["lat", "Laterais"], ["tras", "Traseiro"], ["para", "Para-brisa"]];
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+let quoteId = null;
+let Q = { car: "", film: "Cerâmica", glass: ["lat", "tras"] }, B = { date: null, time: null, name: "", phone: "", email: "" }, menu = false, prices = [], slots = [], loadedDate = null, busy = false;
+const keys = { lat: 'laterais', tras: 'traseiro', para: 'parabrisa' };
+async function api(url, body) { const r = await requestApi('/api/' + url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); const d = await r.json(); if (!r.ok)
+    throw Error(d.erro || 'Erro no servidor'); return d; }
+const taken = (d, t) => loadedDate !== d || !slots.some(x => x.hora === t && x.livre);
+const gName = q => q.glass.map(g => GLASS.find(x => x[0] === g)[1].toLowerCase()).join(', ');
+const svcText = () => Q.film + ', ' + (gName(Q) || 'nenhum vidro');
+// Soma os preços dos vidros escolhidos pelo cliente.
+function est() {
+    let minimo = 0;
+    let maximo = 0;
+    let quantidade = 0;
+    for (const preco of prices) {
+        for (const vidro of Q.glass) {
+            if (preco.pelicula === Q.film && preco.vidro === keys[vidro]) {
+                minimo += preco.minimo;
+                maximo += preco.maximo;
+                quantidade++;
+            }
+        }
+    }
+    if (quantidade === 0 || quantidade !== Q.glass.length)
+        return null;
+    return [minimo, maximo];
+}
+async function refreshPrices() { try {
+    prices = await api('precos');
+    if (location.hash === '#orcamento')
+        route();
+}
+catch (e) {
+    alert(e.message);
+} }
+async function refreshSlots() { const date = B.date; loadedDate = null; route(); try {
+    const result = await api('horarios?data=' + encodeURIComponent(date));
+    if (B.date !== date)
+        return;
+    slots = result;
+    loadedDate = date;
+    if (taken(date, B.time))
+        B.time = null;
+    if (location.hash === '#agendar')
+        route();
+}
+catch (e) {
+    alert(e.message);
+} }
+function chooseDate(d) { B.date = d; B.time = null; refreshSlots(); }
+const wa = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+function bar() {
+    return `<header class="bar"><button class="logo" onclick="go('')">${esc(LOJA)}</button>
+<button class="menu" aria-expanded="${menu}" onclick="menu=!menu;route()">Menu</button>
+<nav class="${menu ? "open" : ""}"><a href="#orcamento">Orçamento</a><a href="#agendar">Agendar</a><a href="admin.html">Painel</a></nav></header>`;
+}
+const foot = () => `<div class="foot"><span>${esc(ENDERECO)} · ${esc(HORARIO)}</span><a href="${wa("Olá! Vim pelo site.")}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+function home() {
+    return bar() + `<section class="hero"><div><h2>Películas automotivas com garantia e conforto térmico</h2>
+<p>Controle de calor, privacidade e segurança para o seu carro. Orçamento na hora, agendamento online.</p>
+<a class="btn amber" href="#orcamento">Fazer orçamento</a><a class="btn out" href="#orcamento">Agendar horário</a></div></section>
+<main class="wrap wide"><h3 style="margin-top:6px">Nossos serviços</h3><div class="grid g4">
+<div class="card"><b>Insulfilm</b>Comum, fumê e cerâmica</div><div class="card"><b>Segurança</b>Anti-estilhaço</div>
+<div class="card"><b>Faróis</b>Películas e proteção</div><div class="card"><b>Residencial</b>Vidros de casa</div></div>
+</main>` + foot();
+}
+const emailOk = e => !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const phoneOk = p => /^\d{10,11}$/.test(p.replace(/\D/g, ''));
+function contacts(prefix) { return `<label class="l" for="${prefix}nm">Nome</label><input class="in" id="${prefix}nm" autocomplete="name" value="${esc(B.name)}" oninput="B.name=this.value"><label class="l" for="${prefix}ph">WhatsApp com DDD</label><input class="in" id="${prefix}ph" type="tel" autocomplete="tel" value="${esc(B.phone)}" oninput="mask(this);B.phone=this.value"><label class="l" for="${prefix}em">E-mail (opcional)</label><input class="in" id="${prefix}em" type="email" autocomplete="email" placeholder="cliente@exemplo.com" value="${esc(B.email)}" oninput="B.email=this.value">`; }
+function shareLinks(subject, message, phone, email) { const body = encodeURIComponent(message); return `<p class="note">Escolha como receber uma cópia. Confirme o envio no aplicativo.</p>${phoneOk(phone) ? `<a class="btn out" target="_blank" rel="noopener" href="https://wa.me/55${phone.replace(/\D/g, '')}?text=${body}">Enviar pelo WhatsApp</a>` : ''}${email && emailOk(email) ? `<a class="btn out" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&amp;body=${body}">Enviar por e-mail</a>` : ''}`; }
+let savedQuote = null;
+function orc() {
+    const e = est();
+    return bar() + `<main class="wrap"><h3 style="margin-top:0">Simulador de orçamento</h3>
+<label class="l" for="car" style="margin-top:0">Marca e modelo</label><input class="in" id="car" placeholder="Ex.: Fiat Argo" value="${esc(Q.car)}" oninput="Q.car=this.value">
+<div class="lab">Tipo de película</div><div class="chips">${FILMS.map(f => `<button class="chip" aria-pressed="${Q.film === f}" onclick="Q.film='${f}';route()">${f}</button>`).join("")}</div>
+<div class="lab">Vidros</div><div class="chips">${GLASS.map(([k, n]) => `<button class="chip" aria-pressed="${Q.glass.includes(k)}" onclick="tg('${k}')">${n}</button>`).join("")}</div>
+<div class="est" aria-live="polite"><small>Valor estimado</small><strong>${e ? brl(e[0]) + " a " + brl(e[1]) : "Escolha ao menos um vidro"}</strong><small>O valor final é confirmado após avaliação presencial.</small></div>
+<p class="note">Aviso: respeite os limites de transparência (VLT) definidos pela legislação de trânsito.</p>
+${contacts("q")}<p class="note">Os contatos são usados para o orçamento e agendamento.</p><button class="btn amber" onclick="quote(true)">Agendar este serviço</button>
+<button class="btn out" onclick="quote(false)">Salvar orçamento e opções de envio</button><div id="shareQuote"></div></main>` + foot();
+}
+function tg(k) { const i = Q.glass.indexOf(k); i < 0 ? Q.glass.push(k) : Q.glass.splice(i, 1); route(); }
+async function quote(sched) { if (busy)
+    return; if (!Q.car.trim() || !Q.glass.length)
+    return alert('Informe o veículo e escolha os vidros.'); if (!emailOk(B.email.trim()))
+    return alert('Informe um e-mail válido.'); if (B.phone && !phoneOk(B.phone))
+    return alert('Informe WhatsApp com DDD.'); if (!sched && (!B.name.trim() || (!B.email.trim() && !B.phone)))
+    return alert('Informe nome e pelo menos um contato.'); busy = true; try {
+    const payload = { veiculo: Q.car, pelicula: Q.film, vidros: Q.glass.map(g => keys[g]), nome: B.name.trim(), whatsapp: B.phone, email: B.email.trim() };
+    const signature = JSON.stringify(payload);
+    const e = savedQuote?.signature === signature ? savedQuote.result : await api('orcamento', payload);
+    savedQuote = { signature, result: e };
+    quoteId = e.id;
+    if (sched) {
+        go('agendar');
+    }
+    else {
+        const message = `${LOJA} — Orçamento #${e.id}\nCliente: ${B.name}\nVeículo: ${Q.car}\nServiço: ${svcText()}\nEstimativa: ${brl(e.minimo)} a ${brl(e.maximo)}\nValor final sujeito à avaliação presencial.`;
+        if ($('#shareQuote'))
+            $('#shareQuote').innerHTML = shareLinks('Orçamento — ' + LOJA, message, B.phone, B.email.trim());
+    }
+}
+catch (e) {
+    alert(e.message);
+}
+finally {
+    busy = false;
+} }
+function days() { const a = []; let d = new Date(); while (a.length < 5) {
+    if (d.getDay() !== 0)
+        a.push(new Date(d));
+    d = new Date(d.getTime() + 864e5);
+} return a; }
+function agenda(done) {
+    if (done)
+        return bar() + `<main class="wrap"><div class="ok"><h3>Agendamento enviado</h3><p>${esc(done.name)}, reservamos ${done.date.split("-").reverse().join("/")} às ${done.time}. Aguardando confirmação da loja.</p>${shareLinks("Agendamento — " + LOJA, `${LOJA} — Solicitação de agendamento #${done.id}\nCliente: ${done.name}\nVeículo: ${done.car}\nServiço: ${done.service}\nData: ${done.date.split("-").reverse().join("/")} às ${done.time}\nStatus: Pendente de confirmação`, done.phone, done.email)}<a class="btn amber" href="#">Voltar ao início</a></div></main>`;
+    const ds = days();
+    if (!B.date)
+        B.date = iso(ds[0]);
+    return bar() + `<main class="wrap"><h3 style="margin-top:0">Agendar horário</h3><p class="note">Serviço: ${esc(svcText())}${Q.car ? " · " + esc(Q.car) : ""}</p>
+<div class="lab" style="margin-top:8px">Escolha a data</div><div class="chips">${ds.map(d => `<button class="chip sq" aria-pressed="${B.date === iso(d)}" onclick="chooseDate('${iso(d)}')" aria-label="${d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}">${String(d.getDate()).padStart(2, "0")}<br><small>${d.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "")}</small></button>`).join("")}</div>
+<div class="lab">Horários disponíveis</div><div class="chips">${SLOTS.map(t => `<button class="chip slot" ${taken(B.date, t) ? "disabled" : ""} aria-pressed="${B.time === t}" onclick="B.time='${t}';route()">${t}</button>`).join("")}</div>
+${contacts("b")}
+<p class="note">Seus dados são usados apenas para o agendamento (LGPD).</p>
+<button class="btn amber" onclick="confirmB()">Confirmar agendamento</button></main>`;
+}
+function mask(el) { let v = el.value.replace(/\D/g, "").slice(0, 11), o = v; if (v.length > 2)
+    o = "(" + v.slice(0, 2) + ") " + v.slice(2); if (v.length > 7)
+    o = "(" + v.slice(0, 2) + ") " + v.slice(2, 7) + "-" + v.slice(7); el.value = o; }
+async function confirmB() { if (busy)
+    return; const n = B.name.trim(), p = B.phone; if (!B.time)
+    return alert('Escolha um horário.'); if (n.length < 2 || (!p && !B.email.trim()) || (p && !phoneOk(p)) || !emailOk(B.email.trim()))
+    return alert('Informe nome e pelo menos um contato válido.'); if (!Q.car.trim() || !Q.glass.length) {
+    alert('Informe veículo e vidros no orçamento.');
+    go('orcamento');
+    return;
+} busy = true; try {
+    const result = await api('agendamentos', { data: B.date, hora: B.time, nome: n, whatsapp: p, email: B.email.trim(), veiculo: Q.car, servico: svcText(), orcamento_id: quoteId });
+    quoteId = null;
+    savedQuote = null;
+    const done = { id: result.id, name: n, date: B.date, time: B.time, phone: p, email: B.email.trim(), car: Q.car, service: svcText() };
+    B = { date: null, time: null, name: '', phone: '', email: '' };
+    loadedDate = null;
+    app.innerHTML = agenda(done);
+    scrollTo(0, 0);
+}
+catch (e) {
+    alert(e.message);
+    await refreshSlots();
+}
+finally {
+    busy = false;
+} }
+function go(h) { if (location.hash === '#' + h) {
+    navigate();
+    return;
+} location.hash = h; }
+function route() { const h = location.hash.slice(1); if (h === 'painel') {
+    location.href = 'admin.html';
+    return;
+} app.innerHTML = h === 'orcamento' ? orc() : h === 'agendar' ? agenda() : home(); document.title = LOJA + ' · Películas automotivas'; }
+function navigate() { menu = false; route(); if (location.hash === '#orcamento')
+    refreshPrices(); if (location.hash === '#agendar')
+    refreshSlots(); scrollTo(0, 0); }
+addEventListener('hashchange', navigate);
+navigate();
+</script>
+</body>
+</html>
